@@ -17,9 +17,9 @@ CREATE TABLE crops (
 CREATE TABLE gardenbeds (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     area DOUBLE NOT NULL,
-    status BOOLEAN NOT NULL DEFAULT TRUE,
-    owner BIGINT NOT NULL,
-    CONSTRAINT fk_gardenbed_user FOREIGN KEY (owner) REFERENCES users(id)
+    available BOOLEAN NOT NULL DEFAULT TRUE,
+    ownerid BIGINT NOT NULL,
+    CONSTRAINT fk_gardenbed_user FOREIGN KEY (ownerid) REFERENCES users(id)
         ON DELETE CASCADE ON UPDATE CASCADE,
     CONSTRAINT check_area CHECK (area > 0)
 );
@@ -28,11 +28,11 @@ CREATE TABLE plantings (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     plantnum INT NOT NULL,
     status VARCHAR(50) NOT NULL,
-    gardenbed BIGINT NOT NULL,
-    crop BIGINT NOT NULL,
-    CONSTRAINT fk_planting_gardenbed FOREIGN KEY (gardenbed) REFERENCES gardenbeds(id)
+    gardenbedid BIGINT NOT NULL,
+    cropid BIGINT NOT NULL,
+    CONSTRAINT fk_planting_gardenbed FOREIGN KEY (gardenbedid) REFERENCES gardenbeds(id)
         ON DELETE CASCADE ON UPDATE CASCADE,
-    CONSTRAINT fk_planting_crop FOREIGN KEY (crop) REFERENCES crops(id)
+    CONSTRAINT fk_planting_crop FOREIGN KEY (cropid) REFERENCES crops(id)
         ON DELETE CASCADE ON UPDATE CASCADE,
     CONSTRAINT check_plantnum CHECK (plantnum > 0)
 );
@@ -41,8 +41,8 @@ CREATE TABLE harvests (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     date DATE NOT NULL,
     mass DOUBLE NOT NULL,
-    planting BIGINT NOT NULL,
-    CONSTRAINT fk_harvest_planting FOREIGN KEY (planting) REFERENCES plantings(id)
+    plantingid BIGINT NOT NULL,
+    CONSTRAINT fk_harvest_planting FOREIGN KEY (plantingid) REFERENCES plantings(id)
         ON DELETE CASCADE ON UPDATE CASCADE,
     CONSTRAINT check_mass CHECK (mass > 0)
     );
